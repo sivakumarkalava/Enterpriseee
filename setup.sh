@@ -16,7 +16,7 @@ if kind get clusters | grep -qx "${CLUSTER_NAME}"; then
   echo "    Cluster '${CLUSTER_NAME}' already exists. Reusing it."
 else
   echo "    Creating kind cluster '${CLUSTER_NAME}' with ingress port mappings..."
-  cat <<EOF | kind create cluster --name "${CLUSTER_NAME}" --config=-
+  cat <<EOF | kind create cluster --name "${CLUSTER_NAME}" --image kindest/node:v1.31.4 --config=-
 kind: Cluster
 apiVersion: kind.x-k8s.io/v1alpha4
 nodes:
